@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("Unir-PDFs-Drive")]
-[assembly: AssemblyCopyright("Copyright ©  2021")]
+[assembly: AssemblyCopyright("Copyright © 2021-2026 Gurizzo")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -29,8 +29,8 @@ using System.Runtime.InteropServices;
 //      Número de compilación
 //      Revisión
 //
-// Puede especificar todos los valores o usar los valores predeterminados de número de compilación y de revisión
-// utilizando el carácter "*", como se muestra a continuación:
-// [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+// ÚNICO lugar donde se escribe la versión. De acá la toman la app (--acerca y el aviso de versión nueva,
+// que la compara con el último Release de GitHub) y publicar.ps1 (nombre del .zip y del LEEME.txt).
+// Sin AssemblyFileVersion, la versión del archivo .exe es esta misma.
+// Al publicar un Release vX.Y.Z, poner acá X.Y.Z (en el mismo PR que lo prepara).
+[assembly: AssemblyVersion("1.0.1")]
