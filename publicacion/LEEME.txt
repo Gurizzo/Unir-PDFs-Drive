@@ -1,0 +1,34 @@
+Unir-PDFs-Drive v{VERSION}
+
+Une en un solo PDF por mes los comprobantes que se dejan en una carpeta.
+
+Requisitos: Windows con .NET Framework 4.7.2 o posterior (viene con Windows 10/11).
+
+Uso:
+1. Abrir UnirPdfsDrive.exe.config con el Bloc de notas y cambiar:
+   - DirectorioDeCreacion: carpeta donde se dejan los PDF.
+   - DirectorioDeSalida: carpeta donde se crean las subcarpetas aaaa_MM con el PDF del mes.
+   Por defecto las dos apuntan a G:\Mi unidad\Facturas (Google Drive para escritorio).
+2. Dejar los PDF en la carpeta de entrada.
+3. Ejecutar UnirPdfsDrive.exe (a mano o con el Programador de tareas, una vez por mes).
+
+Los PDF se unen en <salida>\aaaa_MM\ComprobantesMes_<mes>.pdf (mes anterior a la fecha de hoy)
+y despues se borran de la carpeta de entrada. Los archivos que no son PDF o no se pueden leer
+se saltean y quedan en la carpeta.
+
+Codigos de salida: 0 todo bien, 1 termino pero salteo archivos, 2 error (no se borro nada).
+
+Opciones:
+  UnirPdfsDrive.exe --acerca   version, autor, licencia y creditos
+  UnirPdfsDrive.exe --ayuda    opciones
+
+Aviso de version nueva: al iniciar, como mucho una vez por dia, consulta el ultimo Release en
+GitHub (api.github.com) y, si hay uno mas nuevo, muestra una linea con el enlace. No manda datos
+tuyos ni de tus archivos, no descarga ni instala nada y, sin conexion, no pasa nada. Guarda solo
+la fecha de la ultima consulta en %LOCALAPPDATA%\UnirPdfsDrive. Para apagarlo, poner
+AvisarVersionNueva en false en UnirPdfsDrive.exe.config.
+
+Autor: Gurizzo - https://gurizzo.github.io/Portfolio/
+Codigo fuente y mas informacion: https://github.com/Gurizzo/Unir-PDFs-Drive
+Licencia: GNU AGPL v3.0 (ver LICENSE). Usa iTextSharp 5.5.13.4 (AGPL) y BouncyCastle.Cryptography
+2.7.0 (MIT): sus avisos de licencia estan en THIRD-PARTY-NOTICES.txt.

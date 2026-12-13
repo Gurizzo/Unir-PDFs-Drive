@@ -51,9 +51,12 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AcercaDe.cs" />
+    <Compile Include="Actualizaciones.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="UnidorDePdfs.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
