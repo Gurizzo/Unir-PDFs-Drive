@@ -209,6 +209,27 @@ namespace UnirPdfsDrive.Pruebas
         }
 
         [TestMethod]
+        public void ElManejadorNoSigueRedireccionesNiGuardaCookies()
+        {
+            using (HttpClientHandler manejador = Actualizaciones.CrearManejador())
+            {
+                Assert.IsFalse(manejador.AllowAutoRedirect);
+                Assert.IsFalse(manejador.UseCookies);
+            }
+        }
+
+        [DataTestMethod]
+        [DataRow(HttpStatusCode.Found)]
+        [DataRow(HttpStatusCode.MovedPermanently)]
+        [DataRow(HttpStatusCode.TemporaryRedirect)]
+        public async Task UnaRedireccionCuentaComoError(HttpStatusCode codigo)
+        {
+            var respuesta = new HttpResponseMessage(codigo) { Content = new StringContent(Respuesta("v1.0.2")) };
+            respuesta.Headers.Location = new Uri("https://ejemplo.com/otro");
+            Assert.IsNull(await Actualizaciones.ConsultarAsync(new ManejadorFalso((p, c) => Task.FromResult(respuesta))));
+        }
+
+        [TestMethod]
         public void SinConexionDeVerdad_DevuelveNullRapido()
         {
             // Un proxy local que no existe: la conexión se rechaza enseguida, como sin red.

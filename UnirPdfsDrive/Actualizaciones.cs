@@ -124,7 +124,7 @@ namespace MergePDF
             try
             {
                 AsegurarTls12();
-                using (var cliente = new HttpClient(manejador ?? new HttpClientHandler { UseCookies = false }))
+                using (var cliente = new HttpClient(manejador ?? CrearManejador()))
                 {
                     cliente.Timeout = espera ?? EsperaMaxima;
                     cliente.MaxResponseContentBufferSize = TamanioMaximoBytes;
@@ -138,6 +138,13 @@ namespace MergePDF
                 return null;
             }
         }
+
+        /// <summary>
+        /// Sin cookies y sin seguir redirecciones: la API contesta directo, así que una redirección
+        /// cuenta como error y no se muestra nada.
+        /// </summary>
+        public static HttpClientHandler CrearManejador() =>
+            new HttpClientHandler { UseCookies = false, AllowAutoRedirect = false };
 
         /// <summary>
         /// Una app para .NET Framework 4.7 o más usa los protocolos que elige Windows (SystemDefault), que en

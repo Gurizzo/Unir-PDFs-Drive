@@ -58,9 +58,9 @@ dotnet test "UnirPdfsDrive.Pruebas\bin\Release\net472\UnirPdfsDrive.Pruebas.dll"
 
 El CI corre estos mismos comandos (con `microsoft/setup-msbuild`).
 
-61 pruebas (contando cada fila de datos):
+65 pruebas (contando cada fila de datos):
 - `PruebasUnidorDePdfs` (10): generan PDF inventados en una carpeta temporal y cubren los 7 casos de la tabla de abajo, PDF de 0 bytes, falla durante la unión (no borra nada), carpeta de salida distinta y corrida en enero (usa diciembre del año anterior).
-- `PruebasActualizaciones`: comparación por número (1.10 > 1.9), etiquetas que no son versión (`sin-ia`, `-beta`, `-alpha`, raras), borradores y versiones previas, enlace ajeno (siempre se arma con la etiqueta), respuestas inválidas, muy anidadas o enormes, una consulta por día (aunque falle), estado dañado o imposible de guardar, pedido sin datos, sin conexión, error HTTP, lentitud y TLS 1.2.
+- `PruebasActualizaciones`: comparación por número (1.10 > 1.9), etiquetas que no son versión (`sin-ia`, `-beta`, `-alpha`, raras), borradores y versiones previas, enlace ajeno (siempre se arma con la etiqueta), respuestas inválidas, muy anidadas o enormes, una consulta por día (aunque falle), estado dañado o imposible de guardar, pedido sin datos, sin conexión, error HTTP, redirecciones, lentitud y TLS 1.2.
 - `PruebasAcercaDe`: versión del ensamblado ≥ 1.0.1, autor, enlaces, créditos y que no use caracteres que la consola (página 850) no muestra.
 
 ### A mano
@@ -104,6 +104,7 @@ Corridas con PDF de prueba sin comprimir y uno con compresión completa:
 - Release `v1.0.0` (publicado el 10/12/2026). El anterior, `v0.1.0-alpha` (2022), queda como está.
 - Release `v1.0.1`: cambia el ícono por uno propio (ver "Ícono"). Se crea como borrador después de mergear el PR del ícono y lo publica el dueño del repo; el `.zip` es `UnirPdfsDrive-v1.0.1.zip`, con la misma estructura (carpeta `UnirPdfsDrive-v1.0.1`).
 - El `.zip` del Release (`UnirPdfsDrive-vX.Y.Z.zip`) tiene una carpeta `UnirPdfsDrive-vX.Y.Z` con `UnirPdfsDrive.exe`, `UnirPdfsDrive.exe.config`, `itextsharp.dll`, `BouncyCastle.Cryptography.dll`, `LICENSE`, `THIRD-PARTY-NOTICES.txt` y `LEEME.txt` (sin `.pdb` ni `.xml`). Desde el 13/12/2026 se arma con `.\publicacion\publicar.ps1` después de compilar en Release: toma la versión de `AssemblyInfo.cs`, comprueba que el `.exe` tenga la misma, pone la versión en el `LEEME.txt` (`publicacion/LEEME.txt`, con `{VERSION}`) y deja `artifacts\UnirPdfsDrive-vX.Y.Z.zip` (ignorado por git). Usa `ZipArchive` con rutas `/`: los `.zip` hasta v1.0.1 se armaron con `Compress-Archive` de PowerShell 5.1, que guarda las rutas con `\`.
+- **El próximo Release tiene que ser v1.0.2 o v1.1.0**, subiendo `AssemblyVersion` en el PR que lo prepara: el `.exe` compilado de `master` desde el 13/12/2026 (aviso y `--acerca`) dice 1.0.1, igual que el Release v1.0.1 publicado, que no tiene esos cambios. No volver a publicar un `.zip` como v1.0.1.
 - **Para cada Release nuevo:** subir `AssemblyVersion` en `AssemblyInfo.cs` en el PR que lo prepara (si no, la app avisaría de su propia versión), cambiar el nombre del `.zip` en el README y publicar el Release con etiqueta `vX.Y.Z` (sin `-beta` ni otros sufijos, que el aviso ignora).
 - Antes de subirlo, probarlo descomprimido en una carpeta de prueba con la `G:` falsa de `subst` (ver "A mano").
 - `docs/demo.gif` se generó desde la salida real de esa prueba (3 PDF "Comprobante-ejemplo" en `G:\Mi unidad\Facturas`, el `.exe` en `G:\UnirPdfsDrive`), dibujada como una terminal con Pillow (Python). Muestra solo la `G:` de prueba: si se rehace, revisar cada cuadro (sin rutas reales, usuario ni datos personales).
@@ -114,7 +115,7 @@ Corridas con PDF de prueba sin comprimir y uno con compresión completa:
 
 ## Aviso de versión nueva
 - Agregado el 13/12/2026, siguiendo `Actualizaciones.cs` de Quita-nodos-3000 (PR 6), adaptado a .NET Framework 4.7.2 y C# 7.3 sin dependencias nuevas: `HttpClient` (`System.Net.Http`) y `JavaScriptSerializer` (`System.Web.Extensions`, parte de .NET Framework).
-- Consulta `https://api.github.com/repos/Gurizzo/Unir-PDFs-Drive/releases/latest` con `Accept` y `User-Agent: UnirPdfsDrive` (sin versión ni datos), 5 s de tiempo máximo y 256 KB de tope. Sin cookies.
+- Consulta `https://api.github.com/repos/Gurizzo/Unir-PDFs-Drive/releases/latest` con `Accept` y `User-Agent: UnirPdfsDrive` (sin versión ni datos), 5 s de tiempo máximo y 256 KB de tope. Sin cookies y sin seguir redirecciones (`AllowAutoRedirect = false`: una redirección cuenta como error).
 - Ignora borradores, versiones previas y etiquetas que no son `v?N.N[.N[.N]]` (el Release `sin-ia` no cuenta). El enlace se arma con la etiqueta validada; nunca usa el `html_url` de la respuesta.
 - Una vez por día: anota la fecha (`yyyy-MM-dd`) en `%LOCALAPPDATA%\UnirPdfsDrive\ultima-consulta-de-version.txt` **antes** de consultar; si no se puede guardar, no consulta.
 - TLS: una app para 4.7.2 usa `SystemDefault` (lo que elija Windows: TLS 1.2/1.3 en Windows 10/11). Si alguien fijó una lista vieja, `AsegurarTls12` le suma TLS 1.2.

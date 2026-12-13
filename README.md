@@ -128,9 +128,9 @@ Deja `artifacts\UnirPdfsDrive-vX.Y.Z.zip`. La versión se escribe en un solo lug
 ## Aviso de versión nueva y privacidad
 
 - La app **no manda ningún dato tuyo ni de tus archivos** a ningún lado. Los PDF se leen y se escriben solo en las carpetas configuradas.
-- Al arrancar, **como mucho una vez por día**, consulta el último Release publicado en GitHub (`https://api.github.com/repos/Gurizzo/Unir-PDFs-Drive/releases/latest`), sin claves ni cuentas. Es un pedido común que no lleva datos de la persona, de la PC ni de los PDF (solo el nombre de la app, que GitHub exige). GitHub ve la dirección IP, como en cualquier visita a una página.
+- Al arrancar, **como mucho una vez por día**, consulta el último Release publicado en GitHub (`https://api.github.com/repos/Gurizzo/Unir-PDFs-Drive/releases/latest`), sin claves ni cuentas y sin seguir redirecciones. Es un pedido común que no lleva datos de la persona, de la PC ni de los PDF (solo el nombre de la app, que GitHub exige). GitHub ve la dirección IP, como en cualquier visita a una página.
 - Si hay una versión mayor que la instalada, muestra al final una línea como `Hay una versión nueva (v1.0.2): https://github.com/Gurizzo/Unir-PDFs-Drive/releases/tag/v1.0.2`. **No descarga ni instala nada**: lo decide la persona. Ignora borradores, versiones previas y etiquetas que no son de versión (como `sin-ia`).
-- La consulta corre mientras se unen los PDF, así que no los demora. Sin conexión o con error no pasa nada: la app sigue igual y no muestra errores. Si la red no contesta, espera como mucho 5 segundos.
+- La consulta corre mientras se unen los PDF, así que no los demora. Sin conexión o con error no pasa nada: la app sigue igual y no muestra errores. Si la red no contesta, al final espera como mucho 6 segundos y sigue.
 - Lo único que guarda es la fecha de la última consulta, en `%LOCALAPPDATA%\UnirPdfsDrive\ultima-consulta-de-version.txt`.
 - Para apagarlo, poner `false` en `AvisarVersionNueva` en `UnirPdfsDrive.exe.config`:
 
